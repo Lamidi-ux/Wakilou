@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Accessoires Bénin | Boutique Officielle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <style>
+        .active-link { border-right: 4px solid #16a34a; background: rgba(22, 163, 74, 0.1); color: white; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { overflow-x: hidden; max-width: 100vw; }
+        .swiper-pagination-bullet-active { background: #fbbf24 !important; }
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out; }
+        .animate-pulse-slow { animation: pulse 2s infinite; }
+        
+        /* Optimisations mobile */
+        @media (max-width: 768px) {
+            .swiper-slide { padding: 20px 10px !important; }
+            .product-card { height: auto; min-height: 240px; }
+            .checkout-section { padding: 10px !important; }
+            .cart-modal { width: 100% !important; }
+            .chatbot-window { width: 90vw !important; max-width: 320px; bottom: 100px; right: 5px; }
+            
+            /* Correction pour éviter le dépassement */
+            .container-fix { max-width: 100vw; overflow: hidden; }
+            .text-nowrap-fix { white-space: normal !important; }
+            .px-mobile-safe { padding-left: 12px; padding-right: 12px; }
+        }
+        
+        /* Optimisations desktop */
+        @media (min-width: 1024px) {
+            .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+            .desktop-hover:hover .product-icon { transform: scale(1.2) rotate(5deg); }
+        }
+        
+        /* Touch improvements */
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .touch-feedback:active { transform: scale(0.95); }
+        
+        /* Scrollbar personnalisée */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        /* Loading */
+        .loader { border-top-color: #16a34a; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        /* Style pour les messages du chatbot */
+        .chat-message-user { background: #dcf8c6; margin-left: auto; }
+        .chat-message-bot { background: #f1f1f1; margin-right: auto; }
+        
+        /* Prévention du débordement horizontal */
+        * { box-sizing: border-box; }
+        img, svg, video { max-width: 100%; height: auto; }
+        
+        /* Correction pour images */
+        .product-image-container {
+            height: 180px;
+            overflow: hidden;
+            border-radius: 0.75rem;
+        }
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+    </style>
+    
+    <!-- Meta tags pour SEO et mobile -->
+    <meta name="description" content="Boutique d'accessoires smartphones et ordinateurs au Bénin. Coques, écouteurs, chargeurs, accessoires gaming, livraison express.">
+    <meta name="keywords" content="accessoires Bénin, smartphones, coques, écouteurs, chargeurs, ordinateurs, gaming, Cotonou, Porto-Novo">
+    <meta name="author" content="Accessoires Bénin">
+    <meta property="og:title" content="Accessoires Bénin | Boutique Officielle">
+    <meta property="og:description" content="Les meilleurs accessoires smartphones et ordinateurs au Bénin. Livraison express dans tout le pays.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_BJ">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇧🇯</text></svg>">
+</head>
+<body class="bg-gray-50 font-sans text-gray-900 overflow-x-hidden">
+
+    <!-- Bannière promotionnelle -->
+    <div class="bg-gradient-to-r from-green-700 to-green-800 text-white text-center py-2 text-[10px] md:text-xs font-bold sticky top-0 z-[60] uppercase tracking-widest flex items-center justify-center gap-1 px-2 overflow-hidden">
+        <i class="fa-solid fa-truck-fast animate-pulse-slow"></i>
+        <span class="text-nowrap-fix">🇧🇯 Livraison Express | WhatsApp : 01 96 34 39 35</span>
+        <i class="fa-solid fa-bell animate-pulse-slow"></i>
+    </div>
+
+    <div class="flex min-h-screen container-fix">
+        
+        <!-- Menu latéral desktop -->
+        <aside id="desktop-sidebar" class="w-64 bg-gradient-to-b from-[#1a1a1a] to-black text-gray-400 hidden lg:flex flex-col sticky top-0 h-screen shadow-2xl">
+            <div class="p-6 border-b border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 p-2 rounded-lg text-white font-black text-xl shadow-lg">AB</div>
+                    <span class="text-white font-black text-lg tracking-tighter uppercase">Accessoires <span class="text-yellow-500 font-medium">Bénin</span></span>
+                </div>
+                <p class="text-[9px] text-gray-500 mt-2 font-bold uppercase tracking-widest">🇧🇯 Boutique 100% Béninoise</p>
+            </div>
+            <nav class="flex-1 py-6">
+                <p class="px-6 text-[10px] font-black text-gray-600 uppercase mb-4 tracking-widest">Navigation</p>
+                <a href="#smartphones" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                    <i class="fa-solid fa-mobile-screen text-lg group-hover:text-green-400"></i>
+                    <span>Téléphones</span>
+                </a>
+                <a href="#ordinateurs" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                    <i class="fa-solid fa-laptop text-lg group-hover:text-blue-400"></i>
+                    <span>Ordinateurs</span>
+                </a>
+                <a href="#audio" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                    <i class="fa-solid fa-headphones text-lg group-hover:text-purple-400"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="#gaming" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                    <i class="fa-solid fa-gamepad text-lg group-hover:text-red-400"></i>
+                    <span>Gaming</span>
+                </a>
+                <a href="#maison" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                    <i class="fa-solid fa-house text-lg group-hover:text-yellow-400"></i>
+                    <span>Maison & Tech</span>
+                </a>
+                
+                <div class="mt-10 px-6">
+                    <p class="text-[10px] font-black text-gray-600 uppercase mb-4 tracking-widest">Assistance</p>
+                    <a href="https://wa.me/2290196343935" target="_blank" class="flex items-center gap-4 px-6 py-4 text-green-400 hover:bg-green-900/30 transition-all font-bold group">
+                        <i class="fa-brands fa-whatsapp text-xl group-hover:scale-110 transition-transform"></i>
+                        <span>Service Client</span>
+                    </a>
+                    <a href="tel:+2290196343935" class="flex items-center gap-4 px-6 py-4 hover:bg-gray-800 transition-all group">
+                        <i class="fa-solid fa-phone text-lg group-hover:text-green-400"></i>
+                        <span>Appeler</span>
+                    </a>
+                </div>
+            </nav>
+            
+            <div class="p-6 border-t border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="text-[10px] font-bold text-green-400">En ligne</span>
+                </div>
+                <p class="text-[8px] text-gray-600 mt-2">© 2024 Accessoires Bénin</p>
+            </div>
+        </aside>
+
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-t border-gray-200 z-[100] flex justify-around items-center py-2 px-1 shadow-2xl">
+            <button onclick="toggleMobileMenu()" class="flex flex-col items-center touch-feedback px-1">
+                <i class="fa-solid fa-bars text-lg text-gray-700"></i>
+                <span class="text-[8px] font-bold mt-1">Menu</span>
+            </button>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="flex flex-col items-center touch-feedback px-1">
+                <i class="fa-solid fa-home text-lg text-gray-700"></i>
+                <span class="text-[8px] font-bold mt-1">Accueil</span>
+            </button>
+            <button onclick="toggleCart()" class="relative flex flex-col items-center touch-feedback px-1">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-lg text-gray-700"></i>
+                    <span id="mobile-cart-count" class="absolute -top-1 -right-1 bg-orange-600 text-white text-[7px] rounded-full h-3 w-3 flex items-center justify-center font-bold shadow-lg">0</span>
+                </div>
+                <span class="text-[8px] font-bold mt-1">Panier</span>
+            </button>
+            <button onclick="window.location.hash='#checkout'" class="flex flex-col items-center touch-feedback px-1">
+                <i class="fa-solid fa-cart-arrow-down text-lg text-gray-700"></i>
+                <span class="text-[8px] font-bold mt-1">Commander</span>
+            </button>
+            <a href="https://wa.me/2290196343935" target="_blank" class="flex flex-col items-center touch-feedback px-1">
+                <i class="fa-brands fa-whatsapp text-lg text-green-600"></i>
+                <span class="text-[8px] font-bold mt-1">WhatsApp</span>
+            </a>
+        </div>
+
+        <!-- Overlay menu mobile -->
+        <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/80 z-[200] hidden transition-opacity" onclick="toggleMobileMenu()"></div>
+        <aside id="mobile-sidebar" class="fixed top-0 left-0 h-full w-64 bg-gradient-to-b from-[#1a1a1a] to-black text-gray-400 z-[210] transform -translate-x-full transition-transform duration-300 flex flex-col">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 p-1.5 rounded-lg text-white font-black text-lg shadow-lg">AB</div>
+                    <span class="text-white font-black text-base tracking-tighter uppercase">Menu</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="text-white text-2xl">&times;</button>
+            </div>
+            <nav class="flex-1 py-4 overflow-y-auto">
+                <a href="#smartphones" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 transition-all">
+                    <i class="fa-solid fa-mobile-screen text-base"></i>
+                    <span>Téléphones</span>
+                </a>
+                <a href="#ordinateurs" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 transition-all">
+                    <i class="fa-solid fa-laptop text-base"></i>
+                    <span>Ordinateurs</span>
+                </a>
+                <a href="#audio" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 transition-all">
+                    <i class="fa-solid fa-headphones text-base"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="#gaming" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 transition-all">
+                    <i class="fa-solid fa-gamepad text-base"></i>
+                    <span>Gaming</span>
+                </a>
+                <a href="#maison" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-800 transition-all">
+                    <i class="fa-solid fa-house text-base"></i>
+                    <span>Maison & Tech</span>
+                </a>
+                
+                <div class="mt-6 px-4">
+                    <a href="https://wa.me/2290196343935" target="_blank" class="flex items-center gap-2 justify-center bg-gradient-to-r from-green-600 to-green-700 text-white py-2 rounded-xl font-bold mb-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        Service Client
+                    </a>
+                    <a href="tel:+2290196343935" class="flex items-center gap-2 justify-center bg-gray-800 text-white py-2 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-phone"></i>
+                        Appeler maintenant
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="flex-1 flex flex-col relative pb-16 lg:pb-0 w-full overflow-x-hidden">
+            
+            <header class="bg-white/90 backdrop-blur-md shadow-md p-3 flex justify-between items-center px-3 md:px-10 sticky top-0 z-50 w-full">
+                <!-- Menu hamburger mobile -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-xl text-gray-700 mr-2 touch-feedback">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                
+                <!-- Logo mobile -->
+                <div class="lg:hidden flex items-center gap-1">
+                    <div class="bg-gradient-to-br from-green-500 to-green-700 p-1 rounded text-white font-black text-xs">AB</div>
+                    <span class="text-gray-800 font-black text-xs truncate max-w-[100px]">Accessoires Bénin</span>
+                </div>
+                
+                <!-- Barre de recherche -->
+                <div class="relative flex-1 max-w-[55%] md:max-w-[50%]">
+                    <input type="text" id="search-input" placeholder="Rechercher..." 
+                           class="w-full bg-gray-100 rounded-2xl py-2 px-10 focus:outline-none border-2 border-transparent focus:border-green-500 transition-all text-xs focus:shadow-lg">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                    <button onclick="searchProducts()" class="absolute right-2 top-1.5 bg-green-600 text-white px-3 py-1 rounded-xl text-[10px] font-bold">
+                        Go
+                    </button>
+                </div>
+                
+                <!-- Compteur panier desktop -->
+                <div class="hidden lg:flex items-center gap-6">
+                    <div class="relative cursor-pointer group" onclick="toggleCart()">
+                        <i class="fa-solid fa-bag-shopping text-2xl text-gray-800 group-hover:text-orange-500 transition-transform group-hover:scale-110"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-orange-600 text-white text-[10px] rounded-full h-5 w-5 flex items-center justify-center font-black shadow-lg">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notification toast -->
+            <div id="toast" class="fixed top-16 right-2 bg-green-600 text-white px-4 py-2 rounded-xl shadow-2xl z-[150] hidden animate-fade-in max-w-[90vw]">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-check-circle text-xs"></i>
+                    <span class="font-bold text-xs" id="toast-message">Produit ajouté au panier !</span>
+                </div>
+            </div>
+
+            <!-- Filtres produits mobile -->
+            <div class="lg:hidden px-2 py-2 bg-white border-b border-gray-100 overflow-x-auto sticky top-[52px] z-40">
+                <div class="flex gap-1.5 whitespace-nowrap">
+                    <button onclick="filterProducts('tous')" class="px-3 py-1.5 bg-green-100 text-green-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Tous</button>
+                    <button onclick="filterProducts('telephones')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Téléphones</button>
+                    <button onclick="filterProducts('ordinateurs')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Ordinateurs</button>
+                    <button onclick="filterProducts('audio')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Audio</button>
+                    <button onclick="filterProducts('gaming')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Gaming</button>
+                    <button onclick="filterProducts('maison')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Maison</button>
+                    <!-- Bouton Vente Flash mobile -->
+                    <button onclick="filterProducts('flash')" class="px-3 py-1.5 bg-gray-100 text-gray-800 rounded-full text-[10px] font-bold whitespace-nowrap touch-feedback">Vente Flash</button>
+                </div>
+            </div>
+
+            <!-- Carousel principal -->
+            <section class="p-2 md:p-8">
+                <div class="swiper mySwiper rounded-xl md:rounded-[2.5rem] shadow-xl overflow-hidden border-2 border-white w-full">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide bg-gradient-to-br from-green-600 to-green-900 p-4 md:p-20 text-white flex flex-col md:flex-row items-center justify-between">
+                            <div class="max-w-full md:max-w-md z-10">
+                                <span class="bg-yellow-400 text-green-900 px-2 py-0.5 rounded-full text-[8px] font-black uppercase mb-2 inline-block">Exclusivité Bénin</span>
+                                <h2 class="text-xl md:text-6xl font-black uppercase leading-none tracking-tighter">Coques <br><span class="text-yellow-400 italic">Premium</span></h2>
+                                <p class="mt-2 text-green-100 text-xs md:text-base">Protection militaire pour smartphones</p>
+                                <button onclick="filterProducts('telephones')" class="mt-4 bg-white text-green-900 px-4 py-2 rounded-xl font-black uppercase text-xs shadow-xl hover:scale-105 transition touch-feedback">Découvrir</button>
+                            </div>
+                            <i class="fa-solid fa-shield-heart text-[60px] md:text-[200px] opacity-20 absolute right-2 md:right-10"></i>
+                        </div>
+                        <div class="swiper-slide bg-gradient-to-br from-gray-800 to-black p-4 md:p-20 text-white flex flex-col md:flex-row items-center justify-between">
+                            <div class="max-w-full md:max-w-md z-10">
+                                <span class="bg-orange-500 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase mb-2 inline-block">Audio Pro</span>
+                                <h2 class="text-xl md:text-6xl font-black uppercase leading-none tracking-tighter">Écouteurs <br><span class="text-orange-400 italic">Wireless</span></h2>
+                                <p class="mt-2 text-gray-300 text-xs md:text-base">Haute fidélité, réduction de bruit.</p>
+                                <button onclick="filterProducts('audio')" class="mt-4 bg-orange-500 text-white px-4 py-2 rounded-xl font-black uppercase text-xs shadow-xl touch-feedback">Acheter</button>
+                            </div>
+                            <i class="fa-solid fa-headphones text-[60px] md:text-[200px] opacity-20 absolute right-2 md:right-10"></i>
+                        </div>
+                        <div class="swiper-slide bg-gradient-to-br from-blue-600 to-blue-900 p-4 md:p-20 text-white flex flex-col md:flex-row items-center justify-between">
+                            <div class="max-w-full md:max-w-md z-10">
+                                <span class="bg-purple-500 text-white px-2 py-0.5 rounded-full text-[8px] font-black uppercase mb-2 inline-block">Gaming</span>
+                                <h2 class="text-xl md:text-6xl font-black uppercase leading-none tracking-tighter">PC <br><span class="text-purple-400 italic">Gaming</span></h2>
+                                <p class="mt-2 text-gray-300 text-xs md:text-base">Accessoires gaming ordinateurs</p>
+                                <button onclick="filterProducts('gaming')" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded-xl font-black uppercase text-xs shadow-xl touch-feedback">Voir</button>
+                            </div>
+                            <i class="fa-solid fa-laptop text-[60px] md:text-[200px] opacity-20 absolute right-2 md:right-10"></i>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            <!-- Compte à rebours vente flash -->
+            <section class="px-2 md:px-8 mb-6">
+                <div class="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl md:rounded-[2rem] p-3 md:p-6 flex flex-col md:flex-row items-center justify-between shadow-lg relative overflow-hidden">
+                    <div class="flex items-center gap-3 z-10">
+                        <div class="bg-gradient-to-br from-red-500 to-orange-500 text-white p-3 md:p-5 rounded-xl md:rounded-2xl animate-pulse shadow-lg shadow-red-200">
+                            <i class="fa-solid fa-bolt-lightning text-lg md:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base md:text-xl font-black uppercase italic text-gray-800">🎯 Vente Flash</h2>
+                            <p class="text-[10px] md:text-xs text-gray-600 font-bold uppercase tracking-widest">Jusqu'à -50%</p>
+                            <p id="flash-sale-count" class="text-[9px] md:text-xs text-red-600 font-bold mt-1">6 produits en promotion</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 md:gap-4 mt-3 md:mt-0 z-10">
+                        <div class="flex flex-col items-center">
+                            <div id="flash-hours" class="bg-gray-900 text-white text-sm md:text-2xl font-black w-8 h-8 md:w-14 md:h-14 flex items-center justify-center rounded-xl md:rounded-2xl shadow-xl italic">23</div>
+                            <span class="text-[8px] md:text-[9px] font-black uppercase mt-1 text-gray-400">Heures</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div id="flash-minutes" class="bg-gray-900 text-white text-sm md:text-2xl font-black w-8 h-8 md:w-14 md:h-14 flex items-center justify-center rounded-xl md:rounded-2xl shadow-xl italic">59</div>
+                            <span class="text-[8px] md:text-[9px] font-black uppercase mt-1 text-gray-400">Mins</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div id="flash-seconds" class="bg-gradient-to-br from-red-500 to-orange-500 text-white text-sm md:text-2xl font-black w-8 h-8 md:w-14 md:h-14 flex items-center justify-center rounded-xl md:rounded-2xl shadow-xl italic">59</div>
+                            <span class="text-[8px] md:text-[9px] font-black uppercase mt-1 text-gray-600">Secs</span>
+                        </div>
+                    </div>
+                    <!-- Bouton pour voir les produits en vente flash -->
+                    <button onclick="showFlashSaleProducts()" class="absolute bottom-2 right-2 md:relative md:bottom-0 md:right-0 px-3 py-1 md:px-4 md:py-2 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-lg md:rounded-xl text-[10px] md:text-xs font-bold shadow-lg hover:shadow-xl transition-all touch-feedback">
+                        <i class="fa-solid fa-fire mr-1"></i> Voir les offres
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section catégories -->
+            <section class="px-2 md:px-8 mb-6">
+                <h2 class="text-lg md:text-2xl font-black uppercase italic mb-3 border-l-4 md:border-l-8 border-green-600 pl-2 md:pl-4 tracking-tighter">Catégories Populaires</h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-2 md:gap-4">
+                    <button onclick="filterProducts('telephones')" class="category-card bg-gradient-to-br from-green-50 to-emerald-100 p-3 md:p-5 rounded-xl md:rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-green-100 group touch-feedback">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-2 md:p-4 rounded-lg md:rounded-xl mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+                            <i class="fa-solid fa-mobile-screen-button text-base md:text-2xl"></i>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight">Téléphones</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mt-0.5">Coques, films, batteries</p>
+                    </button>
+                    
+                    <button onclick="filterProducts('ordinateurs')" class="category-card bg-gradient-to-br from-blue-50 to-cyan-100 p-3 md:p-5 rounded-xl md:rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-blue-100 group touch-feedback">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-2 md:p-4 rounded-lg md:rounded-xl mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+                            <i class="fa-solid fa-laptop text-base md:text-2xl"></i>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight">Ordinateurs</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mt-0.5">Souris, claviers, supports</p>
+                    </button>
+                    
+                    <button onclick="filterProducts('audio')" class="category-card bg-gradient-to-br from-purple-50 to-violet-100 p-3 md:p-5 rounded-xl md:rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-purple-100 group touch-feedback">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-2 md:p-4 rounded-lg md:rounded-xl mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+                            <i class="fa-solid fa-headphones text-base md:text-2xl"></i>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight">Audio</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mt-0.5">Écouteurs, enceintes</p>
+                    </button>
+                    
+                    <button onclick="filterProducts('gaming')" class="category-card bg-gradient-to-br from-red-50 to-pink-100 p-3 md:p-5 rounded-xl md:rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-red-100 group touch-feedback">
+                        <div class="bg-gradient-to-br from-red-500 to-pink-500 text-white p-2 md:p-4 rounded-lg md:rounded-xl mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+                            <i class="fa-solid fa-gamepad text-base md:text-2xl"></i>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight">Gaming</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mt-0.5">Accessoires gaming</p>
+                    </button>
+                    
+                    <button onclick="filterProducts('maison')" class="category-card bg-gradient-to-br from-yellow-50 to-amber-100 p-3 md:p-5 rounded-xl md:rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 border border-yellow-100 group touch-feedback">
+                        <div class="bg-gradient-to-br from-yellow-500 to-orange-500 text-white p-2 md:p-4 rounded-lg md:rounded-xl mb-2 group-hover:scale-110 transition-transform duration-300 inline-block">
+                            <i class="fa-solid fa-house text-base md:text-2xl"></i>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight">Maison & Tech</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mt-0.5">Smart home, sécurité</p>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section produits -->
+            <section id="products-section" class="px-2 md:px-8 pb-16">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg md:text-2xl font-black uppercase italic border-l-4 md:border-l-8 border-green-600 pl-2 md:pl-4 tracking-tighter">Notre Sélection</h2>
+                    <div class="hidden md:flex gap-2">
+                        <button onclick="sortProducts('price-asc')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-bold touch-feedback">Prix croissant</button>
+                        <button onclick="sortProducts('price-desc')" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-xl text-xs font-bold touch-feedback">Prix décroissant</button>
+                        <button onclick="sortProducts('popular')" class="px-4 py-2 bg-green-100 hover:bg-green-200 rounded-xl text-xs font-bold touch-feedback">Populaire</button>
+                        <!-- Ajout du bouton Vente Flash pour desktop -->
+                        <button onclick="filterProducts('flash')" class="px-4 py-2 bg-red-100 hover:bg-red-200 rounded-xl text-xs font-bold touch-feedback">Vente Flash</button>
+                    </div>
+                </div>
+                
+                <div id="products-container" class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-6">
+                    <!-- Les produits seront chargés dynamiquement -->
+                </div>
+                
+                <!-- Bouton voir plus -->
+                <div class="flex justify-center mt-6">
+                    <button onclick="loadMoreProducts()" id="load-more-btn" class="px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl font-black uppercase text-xs shadow-xl hover:shadow-2xl transition-all touch-feedback">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Voir plus de produits
+                    </button>
+                </div>
+            </section>
+
+            <!-- Section produits en vente flash -->
+            <section id="flash-sale-products" class="px-2 md:px-8 mb-6 hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg md:text-2xl font-black uppercase italic border-l-4 md:border-l-8 border-red-600 pl-2 md:pl-4 tracking-tighter flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-red-500"></i>
+                        Produits en Vente Flash
+                    </h2>
+                    <button onclick="hideFlashSaleProducts()" class="text-gray-400 hover:text-red-500 text-xl touch-feedback">
+                        <i class="fa-solid fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="flash-products-container" class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-6">
+                    <!-- Les produits en vente flash seront chargés ici -->
+                </div>
+            </section>
+
+            <!-- Section témoignages -->
+            <section class="px-2 md:px-8 mb-12">
+                <h2 class="text-lg md:text-2xl font-black uppercase italic mb-4 border-l-4 md:border-l-8 border-blue-600 pl-2 md:pl-4 tracking-tighter">Avis Clients</h2>
+                <div class="swiper testimonialSwiper rounded-xl md:rounded-[2rem] overflow-hidden">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide bg-gradient-to-br from-white to-gray-50 p-3 md:p-6 rounded-xl md:rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center gap-2 md:gap-3 mb-3">
+                                <div class="w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-green-500 to-green-700 rounded-full flex items-center justify-center text-white font-black text-sm">AK</div>
+                                <div>
+                                    <h4 class="font-black text-gray-800 text-sm">A. Kouagou</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-xs md:text-sm italic">"Livraison ultra rapide à Cotonou ! La coque est de très bonne qualité."</p>
+                        </div>
+                        <div class="swiper-slide bg-gradient-to-br from-white to-gray-50 p-3 md:p-6 rounded-xl md:rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center gap-2 md:gap-3 mb-3">
+                                <div class="w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white font-black text-sm">SD</div>
+                                <div>
+                                    <h4 class="font-black text-gray-800 text-sm">S. Dossou</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star-half text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-xs md:text-sm italic">"Écouteurs parfaits, son incroyable. Service client réactif."</p>
+                        </div>
+                        <div class="swiper-slide bg-gradient-to-br from-white to-gray-50 p-3 md:p-6 rounded-xl md:rounded-2xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center gap-2 md:gap-3 mb-3">
+                                <div class="w-8 h-8 md:w-12 md:h-12 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full flex items-center justify-center text-white font-black text-sm">FM</div>
+                                <div>
+                                    <h4 class="font-black text-gray-800 text-sm">F. Mensah</h4>
+                                    <div class="flex text-yellow-400">
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                        <i class="fa-solid fa-star text-[10px]"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-600 text-xs md:text-sm italic">"Powerbank de 20.000mAh tient toutes ses promesses. Livré en 24h !"</p>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
+            <!-- Section finalisation commande -->
+            <section id="checkout" class="checkout-section p-3 md:p-12 bg-gradient-to-br from-white to-gray-50 rounded-t-xl md:rounded-t-[3rem] shadow-inner border-t-4 md:border-t-8 border-yellow-400 mt-6 md:mt-20">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-lg md:text-3xl font-black mb-4 md:mb-10 text-center uppercase italic">Finaliser ma commande</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10">
+                        <div class="space-y-3">
+                            <input type="text" id="cust-name" placeholder="Votre Nom Complet *" class="w-full p-3 md:p-4 bg-white rounded-xl md:rounded-2xl border-2 border-gray-200 focus:border-green-500 outline-none font-bold text-xs md:text-sm shadow-sm">
+                            <input type="tel" id="cust-phone" placeholder="Votre Téléphone *" class="w-full p-3 md:p-4 bg-white rounded-xl md:rounded-2xl border-2 border-gray-200 focus:border-green-500 outline-none font-bold text-xs md:text-sm shadow-sm">
+                            <select id="cust-city" class="w-full p-3 md:p-4 bg-white rounded-xl md:rounded-2xl border-2 border-gray-200 focus:border-green-500 outline-none font-bold text-xs md:text-sm shadow-sm">
+                                <option value="">Sélectionnez votre ville *</option>
+                                <option value="Cotonou">Cotonou (Livraison 1.000F)</option>
+                                <option value="Calavi">Abomey-Calavi (Livraison 1.500F)</option>
+                                <option value="Porto-Novo">Porto-Novo (Livraison 2.000F)</option>
+                                <option value="Parakou">Parakou (Livraison 3.000F)</option>
+                                <option value="Autre">Autre ville (Sur devis)</option>
+                            </select>
+                            <textarea id="cust-address" placeholder="Adresse de livraison complète *" class="w-full p-3 md:p-4 bg-white rounded-xl md:rounded-2xl border-2 border-gray-200 focus:border-green-500 outline-none font-bold text-xs md:text-sm h-24 md:h-32 resize-none shadow-sm"></textarea>
+                            <textarea id="cust-notes" placeholder="Notes supplémentaires (optionnel)" class="w-full p-3 md:p-4 bg-white rounded-xl md:rounded-2xl border-2 border-gray-200 focus:border-green-500 outline-none font-bold text-xs md:text-sm h-16 md:h-20 resize-none shadow-sm"></textarea>
+                        </div>
+                        <div class="bg-white p-4 md:p-8 rounded-xl md:rounded-[2rem] border-2 border-dashed border-gray-300 shadow-lg">
+                            <div class="mb-3 space-y-2">
+                                <div class="flex justify-between text-xs md:text-sm">
+                                    <span class="text-gray-600">Sous-total:</span>
+                                    <span id="subtotal" class="font-bold">0 CFA</span>
+                                </div>
+                                <div class="flex justify-between text-xs md:text-sm">
+                                    <span class="text-gray-600">Livraison:</span>
+                                    <span id="delivery-cost" class="font-bold">0 CFA</span>
+                                </div>
+                                <hr class="my-2">
+                            </div>
+                            <div class="flex justify-between text-lg md:text-2xl font-black uppercase italic mb-4">
+                                <span>Total :</span>
+                                <span id="final-total" class="text-orange-600">0 CFA</span>
+                            </div>
+                            <button onclick="validerCommande()" class="w-full bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white py-3 md:py-5 rounded-xl md:rounded-2xl font-black text-base md:text-lg shadow-xl shadow-green-100 transition-all uppercase tracking-tighter touch-feedback">
+                                <i class="fa-brands fa-whatsapp mr-1"></i> Commander sur WhatsApp
+                            </button>
+                            <p class="text-[10px] md:text-xs text-gray-500 text-center mt-2">Vous serez redirigé vers WhatsApp pour finaliser</p>
+                            
+                            <!-- Options de paiement -->
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <p class="text-[10px] md:text-xs font-black uppercase text-gray-600 mb-2">Options de paiement :</p>
+                                <div class="flex flex-wrap gap-1 md:gap-2">
+                                    <span class="px-2 py-1 md:px-3 md:py-1.5 bg-green-50 text-green-700 rounded-lg text-[10px] md:text-xs font-bold">Cash à la livraison</span>
+                                    <span class="px-2 py-1 md:px-3 md:py-1.5 bg-blue-50 text-blue-700 rounded-lg text-[10px] md:text-xs font-bold">Mobile Money</span>
+                                    <span class="px-2 py-1 md:px-3 md:py-1.5 bg-purple-50 text-purple-700 rounded-lg text-[10px] md:text-xs font-bold">Wave</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal panier -->
+    <div id="cart-modal" class="cart-modal fixed inset-0 bg-black/70 z-[100] hidden flex justify-end backdrop-blur-sm transition-all">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl p-4 md:p-8 flex flex-col animate-slide-in">
+            <div class="flex justify-between items-center border-b pb-3 md:pb-6">
+                <h2 class="text-lg md:text-2xl font-black uppercase italic tracking-tighter flex items-center gap-2">
+                    <i class="fa-solid fa-shopping-cart"></i>
+                    <span>Mon Panier</span>
+                </h2>
+                <button onclick="toggleCart()" class="text-2xl md:text-4xl text-gray-300 hover:text-red-500 touch-feedback">&times;</button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto py-3 md:py-6 space-y-2 md:space-y-4">
+                <div class="text-center py-8">
+                    <i class="fa-solid fa-cart-shopping text-3xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-400 font-bold uppercase text-xs">Votre panier est vide</p>
+                    <p class="text-gray-500 text-[10px] mt-1">Ajoutez des produits pour commencer</p>
+                </div>
+            </div>
+            
+            <div class="border-t pt-3 md:pt-6">
+                <div class="space-y-2 mb-4">
+                    <div class="flex justify-between text-xs md:text-sm">
+                        <span class="text-gray-600">Sous-total</span>
+                        <span id="cart-subtotal" class="font-bold">0 CFA</span>
+                    </div>
+                    <div class="flex justify-between text-xs md:text-sm">
+                        <span class="text-gray-600">Livraison estimée</span>
+                        <span id="cart-delivery" class="font-bold">0 CFA</span>
+                    </div>
+                    <hr>
+                </div>
+                
+                <div class="flex justify-between font-bold md:font-black text-lg md:text-2xl mb-4 uppercase italic">
+                    <span>Total :</span>
+                    <span id="cart-total" class="text-orange-600">0 CFA</span>
+                </div>
+                
+                <button onclick="toggleCart(); window.location.hash='#checkout'" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white py-3 md:py-5 rounded-xl font-bold md:font-black text-base md:text-lg uppercase shadow-xl transition touch-feedback flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock"></i>
+                    Passer commande
+                </button>
+                
+                <button onclick="toggleCart()" class="w-full mt-2 bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 rounded-xl font-bold text-xs transition touch-feedback">
+                    Continuer mes achats
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal produit détail -->
+    <div id="product-modal" class="fixed inset-0 bg-black/70 z-[120] hidden flex items-center justify-center p-2">
+        <div class="bg-white rounded-xl md:rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-fade-in">
+            <div class="p-4 md:p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 id="modal-title" class="text-lg md:text-2xl font-black"></h2>
+                    <button onclick="toggleProductModal()" class="text-2xl md:text-3xl text-gray-400 hover:text-red-500">&times;</button>
+                </div>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div id="chatbot-window" class="chatbot-window fixed bottom-20 right-2 w-72 bg-white rounded-xl md:rounded-3xl shadow-2xl z-[120] hidden flex-col overflow-hidden border border-gray-100 transition-all">
+        <div class="bg-gradient-to-r from-gray-900 to-black p-3 text-white flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 md:w-8 md:h-8 bg-green-500 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-robot text-xs"></i>
+                </div>
+                <div>
+                    <span class="font-black text-[10px] md:text-xs uppercase tracking-widest">Assistant AB</span>
+                    <p class="text-[8px] md:text-[9px] text-gray-300">En ligne</p>
+                </div>
+            </div>
+            <button onclick="toggleChatbot()" class="text-lg">&times;</button>
+        </div>
+        <div id="chat-messages" class="h-48 md:h-64 overflow-y-auto p-3 space-y-2 text-[11px] md:text-[12px] bg-gray-50">
+            <div class="bg-green-100 p-2 md:p-3 rounded-lg rounded-tl-none">
+                <p class="font-bold text-green-800">👋 Bonjour !</p>
+                <p class="text-gray-700 mt-0.5">Je suis l'assistant d'Accessoires Bénin. Comment puis-je vous aider aujourd'hui ?</p>
+            </div>
+        </div>
+        <div class="p-2 bg-white border-t flex flex-col gap-1">
+            <div class="flex gap-1">
+                <button onclick="botReply('livraison')" class="flex-1 text-[9px] md:text-[10px] bg-gray-100 p-1.5 rounded font-bold uppercase touch-feedback">Livraison ?</button>
+                <button onclick="botReply('paiement')" class="flex-1 text-[9px] md:text-[10px] bg-gray-100 p-1.5 rounded font-bold uppercase touch-feedback">Paiement ?</button>
+            </div>
+            <div class="flex gap-1">
+                <button onclick="botReply('origine')" class="flex-1 text-[9px] md:text-[10px] bg-gray-100 p-1.5 rounded font-bold uppercase touch-feedback">Original ?</button>
+                <button onclick="botReply('contact')" class="flex-1 text-[9px] md:text-[10px] bg-gray-100 p-1.5 rounded font-bold uppercase touch-feedback">Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boutons flottants -->
+    <div class="fixed bottom-14 right-2 flex flex-col gap-2 z-[110]">
+        <button onclick="toggleChatbot()" class="bg-gradient-to-br from-gray-900 to-black text-white w-10 h-10 md:w-14 md:h-14 rounded-full flex items-center justify-center text-base md:text-xl shadow-2xl hover:scale-110 transition touch-feedback">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        <a href="https://wa.me/2290196343935" target="_blank" class="bg-gradient-to-br from-green-500 to-green-600 text-white w-10 h-10 md:w-14 md:h-14 rounded-full flex items-center justify-center text-lg md:text-2xl shadow-2xl hover:scale-110 transition shadow-green-200 touch-feedback">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-gradient-to-br from-blue-500 to-blue-600 text-white w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center text-sm md:text-lg shadow-2xl hover:scale-110 transition touch-feedback">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-br from-gray-900 to-black text-white py-6 px-2 md:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="bg-gradient-to-br from-green-500 to-green-700 p-1.5 rounded text-white font-black text-lg shadow-lg">AB</div>
+                        <span class="text-white font-black text-base tracking-tighter uppercase">Accessoires <span class="text-yellow-500 font-medium">Bénin</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs">Votre boutique d'accessoires tech au Bénin. Qualité garantie, livraison express.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-black text-base mb-2 uppercase">Catégories</h3>
+                    <ul class="space-y-1 text-gray-400 text-xs">
+                        <li><a href="#smartphones" class="hover:text-green-400 transition">Téléphones</a></li>
+                        <li><a href="#ordinateurs" class="hover:text-green-400 transition">Ordinateurs</a></li>
+                        <li><a href="#audio" class="hover:text-green-400 transition">Audio</a></li>
+                        <li><a href="#gaming" class="hover:text-green-400 transition">Gaming</a></li>
+                        <li><a href="#maison" class="hover:text-green-400 transition">Maison & Tech</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-black text-base mb-2 uppercase">Service Client</h3>
+                    <ul class="space-y-1 text-gray-400 text-xs">
+                        <li><a href="https://wa.me/2290196343935" target="_blank" class="hover:text-green-400 transition">WhatsApp: 01 96 34 39 35</a></li>
+                        <li><a href="tel:+2290196343935" class="hover:text-green-400 transition">Appeler</a></li>
+                        <li class="hover:text-green-400 transition">Lundi - Samedi: 8h - 20h</li>
+                        <li class="hover:text-green-400 transition">Dimanche: 9h - 18h</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-black text-base mb-2 uppercase">Newsletter</h3>
+                    <p class="text-gray-400 text-xs mb-2">Recevez nos offres exclusives</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Votre email" class="flex-1 bg-gray-800 text-white p-2 rounded-l-lg outline-none text-xs">
+                        <button class="bg-green-600 px-3 rounded-r-lg font-bold text-xs">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-4 pt-4 text-center text-gray-500 text-xs">
+                <p>© 2024 Accessoires Bénin. Tous droits réservés. | 🇧🇯 Boutique 100% Béninoise</p>
+                <p class="mt-1 text-[10px]">Paiement à la livraison disponible dans tout le Bénin</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // INITIALISATION
+        let total = 0;
+        let count = 0;
+        let itemsList = [];
+        let deliveryCost = 0;
+        let currentFilter = 'tous';
+        let productsLoaded = 8;
+        let allProducts = [];
+        
+        // DONNÉES DES PRODUITS (100 produits)
+        const productsData = [
+            // TÉLÉPHONES (20 produits)
+            {
+                id: 1,
+                name: "Écouteurs Bluetooth TWS",
+                price: 6000,
+                category: "telephones",
+                icon: "fa-solid fa-headphones",
+                image: "images/telephones/1.jpg",
+                color: "black",
+                popular: true,
+                description: "Écouteurs sans fil True Wireless Stereo avec étui de charge."
+            },
+            {
+                id: 2,
+                name: "Chargeur iPhone Rapide",
+                price: 4500,
+                category: "telephones",
+                icon: "fa-solid fa-bolt",
+                image: "images/telephones/2.jpg",
+                color: "white",
+                popular: true,
+                description: "Chargeur rapide 20W compatible iPhone avec câble Lightning."
+            },
+            {
+                id: 3,
+                name: "Clé USB Bluetooth",
+                price: 3500,
+                category: "telephones",
+                icon: "fa-solid fa-wifi",
+                image: "images/telephones/3.jpg",
+                color: "black",
+                popular: true,
+                flashSale: true,
+                originalPrice: 5000,
+                discountPercent: 30,
+                description: "Clé USB Bluetooth pour connexion sans fil aux enceintes."
+            },
+            {
+                id: 4,
+                name: "Souris Bluetooth",
+                price: 3500,
+                category: "telephones",
+                icon: "fa-solid fa-computer-mouse",
+                image: "images/telephones/4.jpg",
+                color: "black",
+                popular: true,
+                description: "Souris sans fil Bluetooth, autonomie 4 jours."
+            },
+            {
+                id: 5,
+                name: "Power Bank 30000mAh",
+                price: 13500,
+                category: "telephones",
+                icon: "fa-solid fa-battery-full",
+                image: "images/telephones/5.jpg",
+                color: "black",
+                popular: false,
+                description: "Batterie externe 30000mAh avec 4 ports de charge."
+            },
+            {
+                id: 6,
+                name: "Câble USB-C iPhone",
+                price: 2000,
+                category: "telephones",
+                icon: "fa-solid fa-cable-car",
+                image: "images/telephones/6.jpg",
+                color: "white",
+                popular: true,
+                description: "Câble de charge USB-C vers Lightning 1m."
+            },
+            {
+                id: 7,
+                name: "cle usb 32 Go",
+                price: 6000,
+                category: "telephones",
+                icon: "fa-solid fa-water",
+                image: "images/telephones/7.jpg",
+                color: "transparent",
+                popular: false,
+                flashSale: true,
+                originalPrice: 8000,
+                discountPercent: 33,
+                description: "resistant."
+            },
+            {
+                id: 8,
+                name: "casque ecouteur",
+                price: 5000,
+                category: "telephones",
+                icon: "fa-solid fa-cable-car",
+                image: "images/telephones/8.jpg",
+                color: "multicolor",
+                popular: true,
+                description: "Kit de 3 câbles USB-C de 1m, nylon tressé."
+            },
+            {
+                id: 9,
+                name: "chargeur samsung",
+                price: 2500,
+                category: "telephones",
+                icon: "fa-solid fa-camera",
+                image: "images/telephones/9.jpg",
+                color: "black",
+                popular: false,
+                description: "Selfie stick télescopique avec télécommande Bluetooth."
+            },
+            {
+                id: 10,
+                name: "chargeur iphone sans fil",
+                price: 7000,
+                category: "telephones",
+                icon: "fa-solid fa-hard-drive",
+                image: "images/telephones/10.jpg",
+                color: "black",
+                popular: true,
+                description: "chargeur rapide"
+            },
+            {
+                id: 11,
+                name: "pose telephone",
+                price: 7000,
+                category: "telephones",
+                icon: "fa-solid fa-pen",
+                image: "images/telephones/11.jpg",
+                color: "white",
+                popular: false,
+                description: "Stylus pour iPad, précision élevée, rechargeable."
+            },
+            {
+                id: 12,
+                name: "radio multi media",
+                price: 9500,
+                category: "telephones",
+                icon: "fa-solid fa-laptop-stand",
+                image: "images/telephones/12.jpg",
+                color: "aluminium",
+                popular: true,
+                description: "huf avec micro."
+            },
+            {
+                id: 13,
+                name: "lumiere de video77",
+                price: 12000,
+                category: "telephones",
+                icon: "fa-solid fa-plug",
+                image: "images/telephones/13.jpg",
+                color: "black",
+                popular: false,
+                description: "Adaptateur pour  connexion TV/projecteur."
+            },
+            {
+                id: 14,
+                name: "Câble Lightning 2m",
+                price: 3500,
+                category: "telephones",
+                icon: "fa-solid fa-bolt",
+                image: "images/telephones/14.jpg",
+                color: "white",
+                popular: true,
+                description: "Câble Apple Lightning 2m certifié MFi."
+            },
+            {
+                id: 15,
+                name: "incassable",
+                price: 5000,
+                category: "telephones",
+                icon: "fa-solid fa-fan",
+                image: "images/telephones/15.jpg",
+                color: "blue",
+                popular: false,
+                flashSale: true,
+                originalPrice: 1000,
+                discountPercent: 24,
+                description: "."
+            },
+            {
+                id: 16,
+                name: "Lampe Torche USB",
+                price: 4500,
+                category: "telephones",
+                icon: "fa-solid fa-lightbulb",
+                image: "images/telephones/16.jpg",
+                color: "yellow",
+                popular: true,
+                description: "Lampe torche rechargeable USB, 3 modes."
+            },
+            {
+                id: 17,
+                name: "Station de Charge Multiple",
+                price: 18500,
+                category: "telephones",
+                icon: "fa-solid fa-charging-station",
+                image: "images/telephones/17.jpg",
+                color: "black",
+                popular: false,
+                description: "Station charge 4 appareils simultanément."
+            },
+            {
+                id: 18,
+                name: "Protection Écran Privacy",
+                price: 5500,
+                category: "telephones",
+                icon: "fa-solid fa-eye-slash",
+                image: "images/telephones/18.jpg",
+                color: "transparent",
+                popular: true,
+                description: "Film protection privacy, visible seulement de face."
+            },
+            {
+                id: 19,
+                name: "Coque Gaming RGB",
+                price: 12500,
+                category: "telephones",
+                icon: "fa-solid fa-gamepad",
+                image: "images/telephones/19.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Coque avec éclairage RGB pour gaming."
+            },
+            {
+                id: 20,
+                name: "Kit Réparation Smartphone",
+                price: 8500,
+                category: "telephones",
+                icon: "fa-solid fa-tools",
+                image: "images/telephones/20.jpg",
+                color: "gray",
+                popular: false,
+                description: "Kit complet outils pour réparation smartphones."
+            },
+
+            // ORDINATEURS (20 produits)
+            {
+                id: 21,
+                name: "Souris Gaming RGB",
+                price: 12500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-computer-mouse",
+                image: "images/ordinateurs/1.jpg",
+                color: "rgb",
+                popular: true,
+                flashSale: true,
+                originalPrice: 17500,
+                discountPercent: 29,
+                description: "Souris gaming 16000 DPI, RGB personnalisable."
+            },
+            {
+                id: 22,
+                name: "Clavier Mécanique Gaming",
+                price: 28500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-keyboard",
+                image: "images/ordinateurs/2.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Clavier mécanique switches bleus, RGB complet."
+            },
+            {
+                id: 23,
+                name: "Webcam 1080p Full HD",
+                price: 18500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-video",
+                image: "images/ordinateurs/3.jpg",
+                color: "black",
+                popular: true,
+                description: "Webcam Full HD avec micro intégré, autofocus."
+            },
+            {
+                id: 24,
+                name: "Support Laptop avec Ventilateur",
+                price: 12500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-laptop",
+                image: "images/ordinateurs/4.jpg",
+                color: "black",
+                popular: true,
+                description: "Support aluminium avec ventilateurs USB intégrés."
+            },
+            {
+                id: 25,
+                name: "Souris Sans Fil Logitech",
+                price: 9500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-mouse",
+                image: "images/ordinateurs/5.jpg",
+                color: "gray",
+                popular: false,
+                description: "Souris sans fil, autonomie 12 mois."
+            },
+            {
+                id: 26,
+                name: "Disque SSD 500GB",
+                price: 35000,
+                category: "ordinateurs",
+                icon: "fa-solid fa-hard-drive",
+                image: "images/ordinateurs/6.jpg",
+                color: "gray",
+                popular: true,
+                description: "SSD NVMe 500GB, vitesse lecture 3500MB/s."
+            },
+            {
+                id: 27,
+                name: "Hub USB-C 7-en-1",
+                price: 16500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-usb",
+                image: "images/ordinateurs/7.jpg",
+                color: "gray",
+                popular: false,
+                description: "Hub avec HDMI, USB, SD card, Ethernet."
+            },
+            {
+                id: 28,
+                name: "Tapis de Souris Gaming XL",
+                price: 8500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-square",
+                image: "images/ordinateurs/8.jpg",
+                color: "black",
+                popular: true,
+                description: "Tapis gaming 90x40cm, surface contrôle."
+            },
+            {
+                id: 29,
+                name: "Casque USB pour PC",
+                price: 12500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-headset",
+                image: "images/ordinateurs/9.jpg",
+                color: "black",
+                popular: false,
+                description: "Casque avec micro pour gaming/télétravail."
+            },
+            {
+                id: 30,
+                name: "Clavier Sans Fil",
+                price: 18500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-keyboard",
+                image: "images/ordinateurs/10.jpg",
+                color: "white",
+                popular: true,
+                description: "Clavier slim sans fil, autonomie 6 mois."
+            },
+            {
+                id: 31,
+                name: "Support Double Écran",
+                price: 22500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-desktop",
+                image: "images/ordinateurs/11.jpg",
+                color: "black",
+                popular: false,
+                description: "Support double écran jusqu'à 27 pouces."
+            },
+            {
+                id: 32,
+                name: "Laptop Cooling Pad",
+                price: 11500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-fan",
+                image: "images/ordinateurs/12.jpg",
+                color: "blue",
+                popular: true,
+                description: "Refroidisseur avec 4 ventilateurs USB."
+            },
+            {
+                id: 33,
+                name: "Câble HDMI 2.0 3m",
+                price: 6500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-cable-car",
+                image: "images/ordinateurs/13.jpg",
+                color: "black",
+                popular: false,
+                description: "Câble HDMI haute vitesse 4K@60Hz, 3m."
+            },
+            {
+                id: 34,
+                name: "Switch HDMI 4K",
+                price: 18500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-random",
+                image: "images/ordinateurs/14.jpg",
+                color: "black",
+                popular: true,
+                description: "Switch 3 entrées HDMI, 1 sortie 4K."
+            },
+            {
+                id: 35,
+                name: "Micro USB Yeti",
+                price: 38500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-microphone",
+                image: "images/ordinateurs/15.jpg",
+                color: "black",
+                popular: false,
+                description: "Micro USB professionnel pour streaming."
+            },
+            {
+                id: 36,
+                name: "Lampe de Bureau LED",
+                price: 9500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-lightbulb",
+                image: "images/ordinateurs/16.jpg",
+                color: "white",
+                popular: true,
+                description: "Lampe LED réglable, 3 températures de couleur."
+            },
+            {
+                id: 37,
+                name: "Support Bras Articulé",
+                price: 18500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-robot",
+                image: "images/ordinateurs/17.jpg",
+                color: "black",
+                popular: false,
+                description: "Bras articulé pour écran jusqu'à 32 pouces."
+            },
+            {
+                id: 38,
+                name: "Clavier Numpad Séparé",
+                price: 12500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-calculator",
+                image: "images/ordinateurs/18.jpg",
+                color: "black",
+                popular: true,
+                description: "Clavier numérique USB pour comptabilité."
+            },
+            {
+                id: 39,
+                name: "Station d'Accueil USB-C",
+                price: 28500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-dock",
+                image: "images/ordinateurs/19.jpg",
+                color: "gray",
+                popular: false,
+                description: "Docking station avec 11 ports différents."
+            },
+            {
+                id: 40,
+                name: "Tapisserie Gaming",
+                price: 18500,
+                category: "ordinateurs",
+                icon: "fa-solid fa-gamepad",
+                image: "images/ordinateurs/20.jpg",
+                color: "multicolor",
+                popular: true,
+                description: "Tapisserie gaming 150x100cm, divers designs."
+            },
+
+            // AUDIO (20 produits)
+            {
+                id: 41,
+                name: "Écouteurs Bluetooth TWS",
+                price: 12500,
+                category: "audio",
+                icon: "fa-solid fa-headphones",
+                image: "images/audio/1.jpg",
+                color: "black",
+                popular: true,
+                description: "Écouteurs sans fil True Wireless, autonomie 24h."
+            },
+            {
+                id: 42,
+                name: "Enceinte Bluetooth JBL",
+                price: 18500,
+                category: "audio",
+                icon: "fa-solid fa-volume-high",
+                image: "images/audio/2.jpg",
+                color: "blue",
+                popular: true,
+                flashSale: true,
+                originalPrice: 25000,
+                discountPercent: 26,
+                description: "Enceinte portable waterproof, 20W de puissance."
+            },
+            {
+                id: 43,
+                name: "Casque Gaming 7.1",
+                price: 22500,
+                category: "audio",
+                icon: "fa-solid fa-headset",
+                image: "images/audio/3.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Casque surround 7.1, micro détachable."
+            },
+            {
+                id: 44,
+                name: "Écouteurs Sport",
+                price: 9500,
+                category: "audio",
+                icon: "fa-solid fa-person-running",
+                image: "images/audio/4.jpg",
+                color: "black",
+                popular: true,
+                description: "Écouteurs sport anti-transpiration, fixation oreille."
+            },
+            {
+                id: 45,
+                name: "Micro-casque USB",
+                price: 12500,
+                category: "audio",
+                icon: "fa-solid fa-microphone",
+                image: "images/audio/5.jpg",
+                color: "black",
+                popular: false,
+                description: "Micro-casque pour streaming et jeux vidéo."
+            },
+            {
+                id: 46,
+                name: "Enceinte Party 50W",
+                price: 38500,
+                category: "audio",
+                icon: "fa-solid fa-music",
+                image: "images/audio/6.jpg",
+                color: "black",
+                popular: false,
+                description: "Enceinte puissante 50W avec lumière RGB."
+            },
+            {
+                id: 47,
+                name: "Écouteurs Filaire iPhone",
+                price: 6500,
+                category: "audio",
+                icon: "fa-solid fa-headphones",
+                image: "images/audio/7.jpg",
+                color: "white",
+                popular: true,
+                description: "Écouteurs Apple avec contrôle volume et micro."
+            },
+            {
+                id: 48,
+                name: "Adaptateur Jack vers USB-C",
+                price: 3500,
+                category: "audio",
+                icon: "fa-solid fa-plug",
+                image: "images/audio/8.jpg",
+                color: "gray",
+                popular: false,
+                description: "Adaptateur pour écouteurs filaires sur port USB-C."
+            },
+            {
+                id: 49,
+                name: "Radio Bluetooth",
+                price: 18500,
+                category: "audio",
+                icon: "fa-solid fa-radio",
+                image: "images/audio/9.jpg",
+                color: "black",
+                popular: true,
+                description: "Radio FM/AM avec Bluetooth et port USB."
+            },
+            {
+                id: 50,
+                name: "Casque Réduction Bruit",
+                price: 28500,
+                category: "audio",
+                icon: "fa-solid fa-ear-deaf",
+                image: "images/audio/10.jpg",
+                color: "black",
+                popular: false,
+                description: "Casque avec réduction de bruit active."
+            },
+            {
+                id: 51,
+                name: "Kit Micro Karaoké",
+                price: 22500,
+                category: "audio",
+                icon: "fa-solid fa-microphone-stand",
+                image: "images/audio/11.jpg",
+                color: "black",
+                popular: true,
+                description: "2 micros sans fil + enceinte karaoké."
+            },
+            {
+                id: 52,
+                name: "Splitter Jack 3.5mm",
+                price: 3500,
+                category: "audio",
+                icon: "fa-solid fa-code-branch",
+                image: "images/audio/12.jpg",
+                color: "black",
+                popular: false,
+                description: "Splitter pour 2 paires d'écouteurs."
+            },
+            {
+                id: 53,
+                name: "Écouteurs Enfants",
+                price: 7500,
+                category: "audio",
+                icon: "fa-solid fa-child",
+                image: "images/audio/13.jpg",
+                color: "blue",
+                popular: true,
+                description: "Écouteurs volume limité pour enfants."
+            },
+            {
+                id: 54,
+                name: "Ampli Portable Bluetooth",
+                price: 18500,
+                category: "audio",
+                icon: "fa-solid fa-broadcast-tower",
+                image: "images/audio/14.jpg",
+                color: "black",
+                popular: false,
+                description: "Amplificateur portable Bluetooth 100W."
+            },
+            {
+                id: 55,
+                name: "Écouteurs Bone Conduction",
+                price: 28500,
+                category: "audio",
+                icon: "fa-solid fa-ear-listen",
+                image: "images/audio/15.jpg",
+                color: "black",
+                popular: true,
+                description: "Écouteurs conduction osseuse pour sport."
+            },
+            {
+                id: 56,
+                name: "Enceinte de Douche",
+                price: 12500,
+                category: "audio",
+                icon: "fa-solid fa-shower",
+                image: "images/audio/16.jpg",
+                color: "blue",
+                popular: false,
+                description: "Enceinte waterproof Bluetooth pour douche."
+            },
+            {
+                id: 57,
+                name: "Casque Aviation",
+                price: 18500,
+                category: "audio",
+                icon: "fa-solid fa-plane",
+                image: "images/audio/17.jpg",
+                color: "black",
+                popular: true,
+                description: "Casque style aviation, réduction bruit passive."
+            },
+            {
+                id: 58,
+                name: "Micro Cravate",
+                price: 12500,
+                category: "audio",
+                icon: "fa-solid fa-microphone-alt",
+                image: "images/audio/18.jpg",
+                color: "black",
+                popular: false,
+                description: "Micro cravate sans fil pour présentation."
+            },
+            {
+                id: 59,
+                name: "Tour DJ Portable",
+                price: 48500,
+                category: "audio",
+                icon: "fa-solid fa-compact-disc",
+                image: "images/audio/19.jpg",
+                color: "black",
+                popular: true,
+                description: "Table tournante DJ avec haut-parleurs intégrés."
+            },
+            {
+                id: 60,
+                name: "Écouteurs Gaming RGB",
+                price: 18500,
+                category: "audio",
+                icon: "fa-solid fa-headphones",
+                image: "images/audio/20.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Écouteurs gaming avec éclairage RGB personnalisable."
+            },
+
+            // GAMING (20 produits)
+            {
+                id: 61,
+                name: "Manette Xbox Series X",
+                price: 28500,
+                category: "gaming",
+                icon: "fa-solid fa-gamepad",
+                image: "images/gaming/1.jpg",
+                color: "black",
+                popular: true,
+                flashSale: true,
+                originalPrice: 35000,
+                discountPercent: 19,
+                description: "Manette officielle Xbox, compatible PC et console."
+            },
+            {
+                id: 62,
+                name: "Manette PS5 DualSense",
+                price: 32500,
+                category: "gaming",
+                icon: "fa-solid fa-gamepad-alt",
+                image: "images/gaming/2.jpg",
+                color: "white",
+                popular: true,
+                description: "Manette PS5 avec retour haptique et triggers adaptatifs."
+            },
+            {
+                id: 63,
+                name: "Volant Racing",
+                price: 68500,
+                category: "gaming",
+                icon: "fa-solid fa-steering-wheel",
+                image: "images/gaming/3.jpg",
+                color: "black",
+                popular: false,
+                description: "Volant gaming avec pédalier, force feedback."
+            },
+            {
+                id: 64,
+                name: "Clavier Gaming Mécanique",
+                price: 38500,
+                category: "gaming",
+                icon: "fa-solid fa-keyboard",
+                image: "images/gaming/4.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Clavier mécanique gaming 100% anti-ghosting."
+            },
+            {
+                id: 65,
+                name: "Souris Gaming 16000 DPI",
+                price: 18500,
+                category: "gaming",
+                icon: "fa-solid fa-computer-mouse",
+                image: "images/gaming/5.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Souris gaming programmable, 16000 DPI."
+            },
+            {
+                id: 66,
+                name: "Chaise Gaming",
+                price: 98500,
+                category: "gaming",
+                icon: "fa-solid fa-chair",
+                image: "images/gaming/6.jpg",
+                color: "black",
+                popular: false,
+                description: "Chaise gaming ergonomique réglable en cuir synthétique."
+            },
+            {
+                id: 67,
+                name: "Casque Gaming 7.1 RGB",
+                price: 28500,
+                category: "gaming",
+                icon: "fa-solid fa-headset",
+                image: "images/gaming/7.jpg",
+                color: "rgb",
+                popular: true,
+                description: "Casque gaming 7.1 surround avec micro détachable."
+            },
+            {
+                id: 68,
+                name: "Tapis Gaming XXL",
+                price: 12500,
+                category: "gaming",
+                icon: "fa-solid fa-border-all",
+                image: "images/gaming/8.jpg",
+                color: "black",
+                popular: false,
+                description: "Tapis gaming 120x60cm, bordure cousue."
+            },
+            {
+                id: 69,
+                name: "Support Manettes",
+                price: 12500,
+                category: "gaming",
+                icon: "fa-solid fa-th",
+                image: "images/gaming/9.jpg",
+                color: "black",
+                popular: true,
+                description: "Support mural pour 4 manettes de jeu."
+            },
+            {
+                id: 70,
+                name: "Câble HDMI 2.1 Gaming",
+                price: 9500,
+                category: "gaming",
+                icon: "fa-solid fa-cable-car",
+                image: "images/gaming/10.jpg",
+                color: "black",
+                popular: false,
+                description: "Câble HDMI 2.1 8K@60Hz, gaming 4K@120Hz."
+            },
+            {
+                id: 71,
+                name: "Cooler PS5",
+                price: 18500,
+                category: "gaming",
+                icon: "fa-solid fa-fan",
+                image: "images/gaming/11.jpg",
+                color: "white",
+                popular: true,
+                description: "Ventilateur externe pour refroidissement PS5."
+            },
+            {
+                id: 72,
+                name: "Console Portable",
+                price: 48500,
+                category: "gaming",
+                icon: "fa-solid fa-game-console",
+                image: "images/gaming/12.jpg",
+                color: "black",
+                popular: false,
+                description: "Console portable rétro gaming 1000 jeux intégrés."
+            },
+            {
+                id: 73,
+                name: "Manette Switch Pro",
+                price: 28500,
+                category: "gaming",
+                icon: "fa-solid fa-gamepad",
+                image: "images/gaming/13.jpg",
+                color: "black",
+                popular: true,
+                description: "Manette Nintendo Switch Pro officielle."
+            },
+            {
+                id: 74,
+                name: "Micro Gaming USB",
+                price: 18500,
+                category: "gaming",
+                icon: "fa-solid fa-microphone",
+                image: "images/gaming/14.jpg",
+                color: "black",
+                popular: false,
+                description: "Micro gaming USB avec filtres anti-bruit."
+            },
+            {
+                id: 75,
+                name: "Station Charge PS5",
+                price: 18500,
+                category: "gaming",
+                icon: "fa-solid fa-battery-charging",
+                image: "images/gaming/15.jpg",
+                color: "white",
+                popular: true,
+                description: "Station de charge pour 2 manettes PS5."
+            },
+            {
+                id: 76,
+                name: "Écran Gaming 24\"",
+                price: 125000,
+                category: "gaming",
+                icon: "fa-solid fa-tv",
+                image: "images/gaming/16.jpg",
+                color: "black",
+                popular: false,
+                description: "Écran gaming 24\" 144Hz, 1ms, FreeSync."
+            },
+            {
+                id: 77,
+                name: "Clavier Numpad Gaming",
+                price: 18500,
+                category: "gaming",
+                icon: "fa-solid fa-keyboard",
+                image: "images/gaming/17.jpg",
+                color: "rgb",
+                popular: true,
+                flashSale: true,
+                originalPrice: 23000,
+                discountPercent: 20,
+                description: "Clavier numérique programmable pour gaming."
+            },
+            {
+                id: 78,
+                name: "Tapisserie Gaming 2x1.5m",
+                price: 22500,
+                category: "gaming",
+                icon: "fa-solid fa-rug",
+                image: "images/gaming/18.jpg",
+                color: "multicolor",
+                popular: false,
+                description: "Tapisserie gaming grand format 2x1.5m."
+            },
+            {
+                id: 79,
+                name: "Manette Arcade USB",
+                price: 28500,
+                category: "gaming",
+                icon: "fa-solid fa-joystick",
+                image: "images/gaming/19.jpg",
+                color: "black",
+                popular: true,
+                description: "Manette arcade USB 8 boutons pour jeux rétro."
+            },
+            {
+                id: 80,
+                name: "Kit Streaming Gaming",
+                price: 68500,
+                category: "gaming",
+                icon: "fa-solid fa-broadcast-tower",
+                image: "images/gaming/20.jpg",
+                color: "black",
+                popular: true,
+                description: "Kit complet streaming: micro, webcam, lumière."
+            },
+
+            // MAISON & TECH (20 produits)
+            {
+                id: 81,
+                name: "Ampoule Connectée WiFi",
+                price: 12500,
+                category: "maison",
+                icon: "fa-solid fa-lightbulb",
+                image: "images/maison/1.jpg",
+                color: "white",
+                popular: true,
+                description: "Ampoule LED WiFi, contrôle par application."
+            },
+            {
+                id: 82,
+                name: "Caméra Surveillance WiFi",
+                price: 28500,
+                category: "maison",
+                icon: "fa-solid fa-camera",
+                image: "images/maison/2.jpg",
+                color: "white",
+                popular: true,
+                description: "Caméra 1080p, vision nocturne, détection mouvement."
+            },
+            {
+                id: 83,
+                name: "Multiprise Intelligente",
+                price: 18500,
+                category: "maison",
+                icon: "fa-solid fa-plug",
+                image: "images/maison/3.jpg",
+                color: "white",
+                popular: true,
+                description: "Multiprise WiFi 4 ports, programmation horaire."
+            },
+            {
+                id: 84,
+                name: "Thermostat Connecté",
+                price: 38500,
+                category: "maison",
+                icon: "fa-solid fa-thermometer",
+                image: "images/maison/4.jpg",
+                color: "white",
+                popular: false,
+                description: "Thermostat WiFi, contrôle à distance via smartphone."
+            },
+            {
+                id: 85,
+                name: "Serrures Connectées",
+                price: 48500,
+                category: "maison",
+                icon: "fa-solid fa-lock",
+                image: "images/maison/5.jpg",
+                color: "silver",
+                popular: true,
+                description: "Serrures digitales empreinte/code/application."
+            },
+            {
+                id: 86,
+                name: "Robot Aspirateur",
+                price: 98500,
+                category: "maison",
+                icon: "fa-solid fa-robot",
+                image: "images/maison/6.jpg",
+                color: "black",
+                popular: false,
+                description: "Robot aspirateur WiFi, cartographie automatique."
+            },
+            {
+                id: 87,
+                name: "Purificateur d'Air",
+                price: 58500,
+                category: "maison",
+                icon: "fa-solid fa-wind",
+                image: "images/maison/7.jpg",
+                color: "white",
+                popular: true,
+                description: "Purificateur HEPA, contrôle qualité air en temps réel."
+            },
+            {
+                id: 88,
+                name: "Station Météo Connectée",
+                price: 28500,
+                category: "maison",
+                icon: "fa-solid fa-cloud-sun",
+                image: "images/maison/8.jpg",
+                color: "black",
+                popular: false,
+                description: "Station météo intérieure/extérieure connectée."
+            },
+            {
+                id: 89,
+                name: "Éclairage LED RGB",
+                price: 18500,
+                category: "maison",
+                icon: "fa-solid fa-lightbulb",
+                image: "images/maison/9.jpg",
+                color: "rgb",
+                popular: true,
+                flashSale: true,
+                originalPrice: 25000,
+                discountPercent: 26,
+                description: "Rouleau LED RGB 5m, contrôle WiFi et application."
+            },
+            {
+                id: 90,
+                name: "Ventilateur Connecté",
+                price: 28500,
+                category: "maison",
+                icon: "fa-solid fa-fan",
+                image: "images/maison/10.jpg",
+                color: "white",
+                popular: false,
+                description: "Ventilateur WiFi, contrôle vocal et application."
+            },
+            {
+                id: 91,
+                name: "Balance Connectée",
+                price: 18500,
+                category: "maison",
+                icon: "fa-solid fa-weight-scale",
+                image: "images/maison/11.jpg",
+                color: "white",
+                popular: true,
+                description: "Balance intelligente Bluetooth, application santé."
+            },
+            {
+                id: 92,
+                name: "Distributeur Nourriture Chat",
+                price: 38500,
+                category: "maison",
+                icon: "fa-solid fa-cat",
+                image: "images/maison/12.jpg",
+                color: "white",
+                popular: false,
+                description: "Distributeur automatique programmable pour animaux."
+            },
+            {
+                id: 93,
+                name: "Machine à Café Connectée",
+                price: 88500,
+                category: "maison",
+                icon: "fa-solid fa-mug-hot",
+                image: "images/maison/13.jpg",
+                color: "black",
+                popular: true,
+                description: "Machine à café capsules connectée, application."
+            },
+            {
+                id: 94,
+                name: "Radiateur Connecté",
+                price: 48500,
+                category: "maison",
+                icon: "fa-solid fa-temperature-high",
+                image: "images/maison/14.jpg",
+                color: "white",
+                popular: false,
+                description: "Radiateur électrique WiFi, programmation horaire."
+            },
+            {
+                id: 95,
+                name: "Réveil Lumière Naturelle",
+                price: 18500,
+                category: "maison",
+                icon: "fa-solid fa-sun",
+                image: "images/maison/15.jpg",
+                color: "white",
+                popular: true,
+                description: "Réveil simulateur aube, lumière naturelle progressive."
+            },
+            {
+                id: 96,
+                name: "Sécurité Maison Kit",
+                price: 128500,
+                category: "maison",
+                icon: "fa-solid fa-shield-alt",
+                image: "images/maison/16.jpg",
+                color: "white",
+                popular: true,
+                description: "Kit sécurité complet: 4 caméras + capteurs."
+            },
+            {
+                id: 97,
+                name: "Humidificateur Connecté",
+                price: 28500,
+                category: "maison",
+                icon: "fa-solid fa-droplet",
+                image: "images/maison/17.jpg",
+                color: "white",
+                popular: false,
+                description: "Humidificateur ultrasonique WiFi, contrôle hygrométrie."
+            },
+            {
+                id: 98,
+                name: "Interrupteur Connecté",
+                price: 12500,
+                category: "maison",
+                icon: "fa-solid fa-toggle-on",
+                image: "images/maison/18.jpg",
+                color: "white",
+                popular: true,
+                description: "Interrupteur WiFi pour éclairage connecté."
+            },
+            {
+                id: 99,
+                name: "Enceinte Smart Home",
+                price: 38500,
+                category: "maison",
+                icon: "fa-solid fa-assistive-listening-systems",
+                image: "images/maison/19.jpg",
+                color: "black",
+                popular: true,
+                description: "Enceinte avec assistant vocal intégré."
+            },
+            {
+                id: 100,
+                name: "Prise Extérieure Connectée",
+                price: 18500,
+                category: "maison",
+                icon: "fa-solid fa-plug-circle-bolt",
+                image: "images/maison/20.jpg",
+                color: "white",
+                popular: false,
+                description: "Prise étanche WiFi pour usage extérieur."
+            }
+        ];
+
+        // DONNÉES DES PRODUITS EN VENTE FLASH
+        const flashSaleProducts = [3, 7, 15, 21, 42, 61, 77, 89];
+
+        // Ajouter les propriétés de vente flash aux produits
+        productsData.forEach(product => {
+            if (flashSaleProducts.includes(product.id)) {
+                product.flashSale = true;
+                if (!product.originalPrice) {
+                    product.originalPrice = Math.round(product.price * 1.3);
+                }
+                if (!product.discountPercent) {
+                    product.discountPercent = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                }
+            }
+        });
+
+        // INITIALISATION AU CHARGEMENT
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialiser les swipers
+            new Swiper(".mySwiper", {
+                loop: true,
+                autoplay: { delay: 5000 },
+                pagination: { el: ".swiper-pagination", clickable: true }
+            });
+            
+            new Swiper(".testimonialSwiper", {
+                slidesPerView: 1,
+                spaceBetween: 10,
+                pagination: { el: ".swiper-pagination", clickable: true },
+                breakpoints: {
+                    768: { slidesPerView: 2, spaceBetween: 20 },
+                    1024: { slidesPerView: 3, spaceBetween: 20 }
+                }
+            });
+            
+            // Charger les produits
+            allProducts = [...productsData];
+            displayProducts();
+            
+            // Démarrer le timer de vente flash
+            startFlashSaleTimer();
+            
+            // Mettre à jour le compteur de produits en vente flash
+            updateFlashSaleCount();
+            
+            // Initialiser les écouteurs d'événements
+            initEventListeners();
+        });
+
+        // INITIALISER LES ÉCOUTEURS D'ÉVÉNEMENTS
+        function initEventListeners() {
+            // Recherche
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchProducts();
+            });
+            
+            // Ville de livraison
+            document.getElementById('cust-city').addEventListener('change', updateDeliveryCost);
+            
+            // Fermer modaux avec Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    toggleCart(true);
+                    toggleProductModal(true);
+                }
+            });
+        }
+
+        // AFFICHER LES PRODUITS
+        function displayProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            // Filtrer les produits
+            let filteredProducts = currentFilter === 'tous' 
+                ? allProducts 
+                : allProducts.filter(p => p.category === currentFilter);
+            
+            // Limiter le nombre affiché
+            const productsToShow = filteredProducts.slice(0, productsLoaded);
+            
+            if (productsToShow.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 md:col-span-4 text-center py-8">
+                        <i class="fa-solid fa-box-open text-3xl text-gray-300 mb-3"></i>
+                        <p class="text-gray-500 font-bold text-xs">Aucun produit trouvé</p>
+                        <p class="text-gray-400 text-[10px] mt-1">Essayez une autre catégorie</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Générer les cartes produits
+            productsToShow.forEach(product => {
+                const card = document.createElement('div');
+                card.className = `bg-white p-2 md:p-5 rounded-lg md:rounded-[2rem] shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group product-card desktop-hover animate-fade-in`;
+                
+                // Vérifier si le produit est en vente flash
+                const isFlashSale = product.flashSale;
+                const flashBadge = isFlashSale ? 
+                    `<span class="absolute top-1 left-1 bg-red-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase">-${product.discountPercent}%</span>` : 
+                    '';
+                
+                const popularBadge = product.popular ? 
+                    `<span class="absolute top-1 ${isFlashSale ? 'right-1' : 'left-1'} bg-orange-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase">Pop</span>` : 
+                    '';
+                
+                const priceDisplay = isFlashSale ? 
+                    `<div class="flex items-center gap-1 mb-1">
+                        <p class="text-gray-400 text-[8px] md:text-[10px] line-through">${product.originalPrice.toLocaleString()} CFA</p>
+                        <span class="bg-red-100 text-red-600 text-[7px] px-1 py-0.5 rounded font-bold">-${product.discountPercent}%</span>
+                    </div>
+                    <p class="text-red-600 font-black text-sm md:text-xl italic">${product.price.toLocaleString()} <span class="text-[8px]">CFA</span></p>` :
+                    `<p class="text-orange-600 font-black text-sm md:text-xl italic">${product.price.toLocaleString()} <span class="text-[8px]">CFA</span></p>`;
+                
+                card.innerHTML = `
+                    <div class="relative">
+                        ${flashBadge}
+                        ${popularBadge}
+                        <div class="product-image-container mb-2 md:mb-4">
+                            <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3f4f6%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%229ca3af%22>AB</text></svg>';">
+                        </div>
+                    </div>
+                    <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight mb-0.5 truncate">${product.name}</h3>
+                    <p class="text-gray-500 text-[8px] md:text-[10px] mb-1 line-clamp-2">${product.description}</p>
+                    ${priceDisplay}
+                    <div class="flex justify-between items-center mt-1">
+                        ${isFlashSale ? `<span class="text-[7px] text-red-500 font-bold"><i class="fa-solid fa-bolt mr-0.5"></i> Vente Flash</span>` : `<div></div>`}
+                        <div class="flex gap-0.5">
+                            <button onclick="showProductDetail(${product.id})" class="w-6 h-6 md:w-8 md:h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center touch-feedback">
+                                <i class="fa-solid fa-eye text-gray-600 text-[10px]"></i>
+                            </button>
+                            <button onclick="addToCart('${product.name}', ${product.price}, ${product.id})" class="w-6 h-6 md:w-8 md:h-8 ${isFlashSale ? 'bg-gradient-to-r from-red-500 to-orange-500' : 'bg-gray-900 hover:bg-green-700'} text-white rounded-full flex items-center justify-center touch-feedback">
+                                <i class="fa-solid fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Mettre à jour le bouton "Voir plus"
+            const loadMoreBtn = document.getElementById('load-more-btn');
+            if (productsLoaded >= filteredProducts.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'flex';
+            }
+        }
+
+        // AFFICHER LES PRODUITS EN VENTE FLASH
+        function showFlashSaleProducts() {
+            const flashSection = document.getElementById('flash-sale-products');
+            const container = document.getElementById('flash-products-container');
+            
+            // Filtrer les produits en vente flash
+            const flashProducts = productsData.filter(p => p.flashSale);
+            
+            if (flashProducts.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 md:col-span-4 text-center py-8">
+                        <i class="fa-solid fa-bolt text-3xl text-gray-300 mb-3"></i>
+                        <p class="text-gray-500 font-bold text-xs">Aucun produit en vente flash</p>
+                        <p class="text-gray-400 text-[10px] mt-1">Revenez plus tard pour les offres spéciales</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = '';
+                
+                flashProducts.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = `bg-white p-2 md:p-5 rounded-lg md:rounded-[2rem] shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-red-100 group product-card desktop-hover animate-fade-in`;
+                    card.innerHTML = `
+                        <div class="relative">
+                            <span class="absolute top-1 left-1 bg-red-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase animate-pulse">-${product.discountPercent}%</span>
+                            <span class="absolute top-1 right-1 bg-gradient-to-r from-red-500 to-orange-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase">Flash</span>
+                            <div class="product-image-container mb-2 md:mb-4">
+                                <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%22fee2e2%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%22dc2626%22>🔥</text></svg>';">
+                            </div>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight mb-0.5 truncate">${product.name}</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mb-1 line-clamp-2">${product.description}</p>
+                        
+                        <!-- Ancien prix barré -->
+                        <div class="flex items-center gap-1 mb-1">
+                            <p class="text-gray-400 text-[8px] md:text-[10px] line-through">${product.originalPrice.toLocaleString()} CFA</p>
+                            <span class="bg-red-100 text-red-600 text-[7px] px-1 py-0.5 rounded font-bold">-${product.discountPercent}%</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <p class="text-red-600 font-black text-sm md:text-xl italic">${product.price.toLocaleString()} <span class="text-[8px]">CFA</span></p>
+                            <div class="flex gap-0.5">
+                                <button onclick="showProductDetail(${product.id})" class="w-6 h-6 md:w-8 md:h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center touch-feedback">
+                                    <i class="fa-solid fa-eye text-gray-600 text-[10px]"></i>
+                                </button>
+                                <button onclick="addToCart('${product.name}', ${product.price}, ${product.id})" class="w-6 h-6 md:w-8 md:h-8 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-full flex items-center justify-center touch-feedback">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+            
+            // Afficher la section
+            flashSection.classList.remove('hidden');
+            
+            // Scroll vers la section
+            flashSection.scrollIntoView({ behavior: 'smooth' });
+            
+            // Mettre à jour le compteur
+            updateFlashSaleCount();
+        }
+
+        // CACHER LES PRODUITS EN VENTE FLASH
+        function hideFlashSaleProducts() {
+            document.getElementById('flash-sale-products').classList.add('hidden');
+        }
+
+        // METTRE À JOUR LE COMPTEUR DE PRODUITS EN VENTE FLASH
+        function updateFlashSaleCount() {
+            const flashProductsCount = productsData.filter(p => p.flashSale).length;
+            document.getElementById('flash-sale-count').textContent = `${flashProductsCount} produits en promotion`;
+        }
+
+        // FILTRER LES PRODUITS
+        function filterProducts(category, evt = null) {
+            currentFilter = category;
+            productsLoaded = 8;
+            
+            // Mettre à jour les boutons actifs sur mobile
+            if (window.innerWidth < 768) {
+                document.querySelectorAll('[onclick*="filterProducts"]').forEach(btn => {
+                    btn.classList.remove('bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+                    btn.classList.add('bg-gray-100', 'text-gray-800');
+                });
+                
+                if (evt && evt.target) {
+                    const clickedBtn = evt.target.closest('[onclick*="filterProducts"]');
+                    if (clickedBtn) {
+                        clickedBtn.classList.remove('bg-gray-100', 'text-gray-800');
+                        if (category === 'flash') {
+                            clickedBtn.classList.add('bg-red-100', 'text-red-800');
+                        } else if (category !== 'tous') {
+                            clickedBtn.classList.add('bg-green-100', 'text-green-800');
+                        }
+                    }
+                }
+            }
+            
+            // Si le filtre est "flash", afficher uniquement les produits en vente flash
+            if (category === 'flash') {
+                const container = document.getElementById('products-container');
+                container.innerHTML = '';
+                
+                const flashProducts = allProducts.filter(p => p.flashSale);
+                
+                if (flashProducts.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-2 md:col-span-4 text-center py-8">
+                            <i class="fa-solid fa-bolt text-3xl text-gray-300 mb-3"></i>
+                            <p class="text-gray-500 font-bold text-xs">Aucun produit en vente flash</p>
+                            <p class="text-gray-400 text-[10px] mt-1">Revenez plus tard pour les offres spéciales</p>
+                        </div>
+                    `;
+                    document.getElementById('load-more-btn').style.display = 'none';
+                    return;
+                }
+                
+                // Afficher les produits en vente flash
+                const productsToShow = flashProducts.slice(0, productsLoaded);
+                
+                productsToShow.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = `bg-white p-2 md:p-5 rounded-lg md:rounded-[2rem] shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-red-100 group product-card desktop-hover animate-fade-in`;
+                    card.innerHTML = `
+                        <div class="relative">
+                            <span class="absolute top-1 left-1 bg-red-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase animate-pulse">-${product.discountPercent}%</span>
+                            <span class="absolute top-1 right-1 bg-gradient-to-r from-red-500 to-orange-500 text-white text-[7px] px-1.5 py-0.5 rounded-full font-bold uppercase">Flash</span>
+                            <div class="product-image-container mb-2 md:mb-4">
+                                <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%22fee2e2%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%22dc2626%22>🔥</text></svg>';">
+                            </div>
+                        </div>
+                        <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight mb-0.5 truncate">${product.name}</h3>
+                        <p class="text-gray-500 text-[8px] md:text-[10px] mb-1 line-clamp-2">${product.description}</p>
+                        
+                        <!-- Ancien prix barré -->
+                        <div class="flex items-center gap-1 mb-1">
+                            <p class="text-gray-400 text-[8px] md:text-[10px] line-through">${product.originalPrice.toLocaleString()} CFA</p>
+                            <span class="bg-red-100 text-red-600 text-[7px] px-1 py-0.5 rounded font-bold">-${product.discountPercent}%</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <p class="text-red-600 font-black text-sm md:text-xl italic">${product.price.toLocaleString()} <span class="text-[8px]">CFA</span></p>
+                            <div class="flex gap-0.5">
+                                <button onclick="showProductDetail(${product.id})" class="w-6 h-6 md:w-8 md:h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center touch-feedback">
+                                    <i class="fa-solid fa-eye text-gray-600 text-[10px]"></i>
+                                </button>
+                                <button onclick="addToCart('${product.name}', ${product.price}, ${product.id})" class="w-6 h-6 md:w-8 md:h-8 bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-full flex items-center justify-center touch-feedback">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+                
+                // Mettre à jour le bouton "Voir plus"
+                if (productsLoaded >= flashProducts.length) {
+                    document.getElementById('load-more-btn').style.display = 'none';
+                } else {
+                    document.getElementById('load-more-btn').style.display = 'flex';
+                }
+            } else {
+                // Afficher les produits normalement
+                displayProducts();
+            }
+            
+            // Scroll vers la section produits
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // CHARGER PLUS DE PRODUITS
+        function loadMoreProducts() {
+            productsLoaded += 4;
+            displayProducts();
+        }
+
+        // RECHERCHER DES PRODUITS
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            
+            if (searchTerm === '') {
+                displayProducts();
+                return;
+            }
+            
+            const filteredProducts = allProducts.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) || 
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.includes(searchTerm)
+            );
+            
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            if (filteredProducts.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 md:col-span-4 text-center py-8">
+                        <i class="fa-solid fa-search text-3xl text-gray-300 mb-3"></i>
+                        <p class="text-gray-500 font-bold text-xs">Aucun résultat pour "${searchTerm}"</p>
+                        <p class="text-gray-400 text-[10px] mt-1">Essayez d'autres termes</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = `bg-white p-2 md:p-5 rounded-lg md:rounded-[2rem] shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group product-card desktop-hover`;
+                card.innerHTML = `
+                    <div class="product-image-container mb-2 md:mb-4">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3f4f6%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%229ca3af%22>AB</text></svg>';">
+                    </div>
+                    <h3 class="font-black text-gray-800 uppercase text-[10px] md:text-xs tracking-tight mb-0.5">${product.name}</h3>
+                    <p class="text-gray-500 text-[8px] md:text-[10px] mb-1">${product.description}</p>
+                    <div class="flex justify-between items-center">
+                        <p class="text-orange-600 font-black text-sm md:text-xl italic">${product.price.toLocaleString()} <span class="text-[8px]">CFA</span></p>
+                        <button onclick="addToCart('${product.name}', ${product.price}, ${product.id})" class="px-2 py-1 md:px-4 md:py-2 bg-gray-900 hover:bg-green-700 text-white rounded-lg md:rounded-xl text-[10px] md:text-xs font-bold touch-feedback">
+                            Ajouter
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            document.getElementById('load-more-btn').style.display = 'none';
+        }
+
+        // TRIER LES PRODUITS
+        function sortProducts(method) {
+            switch(method) {
+                case 'price-asc':
+                    allProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-desc':
+                    allProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'popular':
+                    allProducts.sort((a, b) => b.popular - a.popular);
+                    break;
+            }
+            displayProducts();
+        }
+
+        // AJOUTER AU PANIER
+        function addToCart(name, price, productId) {
+            const product = allProducts.find(p => p.id === productId);
+            const container = document.getElementById('cart-items');
+            
+            // Vider le message "panier vide"
+            if (total === 0 && container.querySelector('.text-center')) {
+                container.innerHTML = '';
+            }
+            
+            // Ajouter à la liste
+            itemsList.push({name, price, productId});
+            total += price;
+            count++;
+            
+            // Créer l'élément du panier
+            const div = document.createElement('div');
+            div.className = "flex justify-between items-center bg-gray-50 p-2 md:p-4 rounded-lg md:rounded-2xl border border-gray-100 animate-fade-in";
+            div.innerHTML = `
+                <div class="flex-1">
+                    <span class="font-black text-[9px] md:text-[10px] uppercase truncate">${name}</span>
+                    <div class="flex items-center gap-1 md:gap-2 mt-0.5">
+                        <button onclick="decreaseQuantity(this, ${price}, '${name}', ${productId})" class="w-4 h-4 md:w-5 md:h-5 bg-gray-200 rounded flex items-center justify-center text-[10px]">-</button>
+                        <span class="text-[10px] md:text-xs font-bold">1</span>
+                        <button onclick="increaseQuantity(this, ${price}, '${name}', ${productId})" class="w-4 h-4 md:w-5 md:h-5 bg-gray-200 rounded flex items-center justify-center text-[10px]">+</button>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="font-black text-green-700 text-xs md:text-sm">${price.toLocaleString()} F</span>
+                    <button onclick="removeFromCart(this, ${price}, '${name}', ${productId})" class="text-red-500 text-[10px] md:text-xs mt-0.5 block">Supprimer</button>
+                </div>
+            `;
+            container.appendChild(div);
+            
+            // Mettre à jour l'affichage
+            updateCartDisplay();
+            
+            // Afficher notification
+            showToast(`${name} ajouté au panier !`);
+            
+            // Animation du bouton
+            const event = window.event || {};
+            if (event.target) {
+                const btn = event.target.closest('button');
+                if (btn) {
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    btn.classList.add('bg-green-600');
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('bg-green-600');
+                    }, 1000);
+                }
+            }
+        }
+
+        // AUGMENTER LA QUANTITÉ
+        function increaseQuantity(button, price, name, productId) {
+            const quantityElement = button.previousElementSibling;
+            const currentQty = parseInt(quantityElement.textContent);
+            const newQty = currentQty + 1;
+            quantityElement.textContent = newQty;
+            
+            // Mettre à jour le total
+            total += price;
+            
+            // Mettre à jour la liste
+            const itemIndex = itemsList.findIndex(item => item.name === name && item.productId === productId);
+            if (itemIndex !== -1) {
+                itemsList[itemIndex].quantity = newQty;
+                itemsList[itemIndex].totalPrice = price * newQty;
+            }
+            
+            updateCartDisplay();
+        }
+
+        // DIMINUER LA QUANTITÉ
+        function decreaseQuantity(button, price, name, productId) {
+            const quantityElement = button.nextElementSibling;
+            const currentQty = parseInt(quantityElement.textContent);
+            
+            if (currentQty > 1) {
+                const newQty = currentQty - 1;
+                quantityElement.textContent = newQty;
+                
+                // Mettre à jour le total
+                total -= price;
+                
+                // Mettre à jour la liste
+                const itemIndex = itemsList.findIndex(item => item.name === name && item.productId === productId);
+                if (itemIndex !== -1) {
+                    itemsList[itemIndex].quantity = newQty;
+                    itemsList[itemIndex].totalPrice = price * newQty;
+                }
+                
+                updateCartDisplay();
+            }
+        }
+
+        // SUPPRIMER DU PANIER
+        function removeFromCart(button, price, name, productId) {
+            const itemDiv = button.closest('.flex.justify-between');
+            
+            // Trouver la quantité
+            const quantityElement = itemDiv.querySelector('span.text-[10px], span.text-xs');
+            const quantity = quantityElement ? parseInt(quantityElement.textContent) : 1;
+            
+            // Mettre à jour le total
+            total -= price * quantity;
+            count--;
+            
+            // Retirer de la liste
+            itemsList = itemsList.filter(item => !(item.name === name && item.productId === productId));
+            
+            // Animation de suppression
+            itemDiv.style.transform = 'translateX(100%)';
+            itemDiv.style.opacity = '0';
+            setTimeout(() => itemDiv.remove(), 300);
+            
+            updateCartDisplay();
+            
+            // Si panier vide, afficher message
+            if (count === 0) {
+                const container = document.getElementById('cart-items');
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <i class="fa-solid fa-cart-shopping text-3xl text-gray-300 mb-3"></i>
+                        <p class="text-gray-400 font-bold uppercase text-xs">Votre panier est vide</p>
+                        <p class="text-gray-500 text-[10px] mt-1">Ajoutez des produits pour commencer</p>
+                    </div>
+                `;
+            }
+            
+            showToast(`${name} retiré du panier`);
+        }
+
+        // METTRE À JOUR L'AFFICHAGE DU PANIER
+        function updateCartDisplay() {
+            // Mettre à jour les totaux
+            document.getElementById('cart-total').innerText = (total + deliveryCost).toLocaleString() + " CFA";
+            document.getElementById('cart-subtotal').innerText = total.toLocaleString() + " CFA";
+            document.getElementById('final-total').innerText = (total + deliveryCost).toLocaleString() + " CFA";
+            document.getElementById('subtotal').innerText = total.toLocaleString() + " CFA";
+            
+            // Mettre à jour les compteurs
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('mobile-cart-count').innerText = count;
+            
+            // Mettre à jour les frais de livraison
+            updateDeliveryCost();
+        }
+
+        // TOGGLE PANIER
+        function toggleCart(forceClose = false) {
+            const modal = document.getElementById('cart-modal');
+            
+            if (forceClose) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            } else {
+                modal.classList.toggle('hidden');
+                document.body.style.overflow = modal.classList.contains('hidden') ? 'auto' : 'hidden';
+            }
+        }
+
+        // AFFICHER DÉTAIL PRODUIT
+        function showProductDetail(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            document.getElementById('modal-title').textContent = product.name;
+            
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="product-image-container h-48 md:h-64">
+                        <img src="${product.image}" alt="${product.name}" class="product-image" onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f3f4f6%22/><text x=%22200%22 y=%22220%22 text-anchor=%22middle%22 font-size=%2240%22 fill=%22%229ca3af%22>AB</text></svg>';">
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-xs md:text-base mb-3">${product.description}</p>
+                        <div class="mb-3">
+                            <span class="text-xs md:text-sm text-gray-500">Catégorie:</span>
+                            <span class="ml-1 px-2 py-0.5 bg-gray-100 rounded-full text-[10px] md:text-xs font-bold">${product.category}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-lg md:text-2xl font-black text-orange-600">${product.price.toLocaleString()} CFA</p>
+                                ${product.popular ? `<p class="text-green-600 text-xs md:text-sm font-bold mt-0.5"><i class="fa-solid fa-fire"></i> Produit populaire</p>` : ''}
+                                ${product.flashSale ? `<p class="text-red-600 text-xs md:text-sm font-bold mt-0.5"><i class="fa-solid fa-bolt"></i> Vente Flash -${product.discountPercent}%</p>` : ''}
+                            </div>
+                            <button onclick="addToCart('${product.name}', ${product.price}, ${product.id}); toggleProductModal();" class="px-4 py-2 md:px-6 md:py-3 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg md:rounded-xl font-bold hover:shadow-lg transition touch-feedback text-xs md:text-base">
+                                <i class="fa-solid fa-cart-plus mr-1"></i> Ajouter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            toggleProductModal();
+        }
+
+        // TOGGLE MODAL PRODUIT
+        function toggleProductModal(forceClose = false) {
+            const modal = document.getElementById('product-modal');
+            
+            if (forceClose) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            } else {
+                modal.classList.toggle('hidden');
+                document.body.style.overflow = modal.classList.contains('hidden') ? 'auto' : 'hidden';
+            }
+        }
+
+        // CHRONO VENTE FLASH (24h)
+        function startFlashSaleTimer() {
+            // Définir la fin de la vente flash (24h à partir de maintenant)
+            const flashSaleEnd = new Date();
+            flashSaleEnd.setHours(flashSaleEnd.getHours() + 24);
+            
+            function updateFlashTimer() {
+                const now = new Date();
+                const diff = flashSaleEnd - now;
+                
+                if (diff <= 0) {
+                    // La vente flash est terminée
+                    document.getElementById('flash-hours').innerText = '00';
+                    document.getElementById('flash-minutes').innerText = '00';
+                    document.getElementById('flash-seconds').innerText = '00';
+                    
+                    // Désactiver les produits en vente flash
+                    productsData.forEach(product => {
+                        if (product.flashSale) {
+                            product.flashSale = false;
+                        }
+                    });
+                    
+                    // Mettre à jour l'affichage
+                    updateFlashSaleCount();
+                    document.getElementById('flash-sale-count').textContent = "Vente flash terminée";
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('flash-hours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('flash-minutes').innerText = minutes.toString().padStart(2, '0');
+                document.getElementById('flash-seconds').innerText = seconds.toString().padStart(2, '0');
+            }
+            
+            // Mettre à jour immédiatement
+            updateFlashTimer();
+            
+            // Mettre à jour toutes les secondes
+            setInterval(updateFlashTimer, 1000);
+        }
+
+        // MENU MOBILE
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobile-menu-overlay');
+            const sidebar = document.getElementById('mobile-sidebar');
+            
+            overlay.classList.toggle('hidden');
+            
+            if (sidebar.style.transform === 'translateX(0px)') {
+                sidebar.style.transform = 'translateX(-100%)';
+                document.body.style.overflow = 'auto';
+            } else {
+                sidebar.style.transform = 'translateX(0)';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // CHATBOT
+        function toggleChatbot() {
+            document.getElementById('chatbot-window').classList.toggle('hidden');
+        }
+
+        function botReply(type) {
+            const replies = {
+                'livraison': "🚚 Livraison express dans tout le Bénin ! Cotonou et Calavi en 24h, autres villes en 48h. Frais selon la ville (1.000F à 3.000F).",
+                'paiement': "💳 Paiement à la livraison (cash) accepté partout ! Aussi Mobile Money et Wave disponibles.",
+                'origine': "✅ Tous nos produits sont 100% originaux avec garantie constructeur. Certifiés et testés.",
+                'contact': "📞 Contactez-nous sur WhatsApp: 01 96 34 39 35 ou par téléphone. Service client 7j/7 de 8h à 20h."
+            };
+            
+            const msg = replies[type] || "Comment puis-je vous aider ? N'hésitez pas à me poser vos questions !";
+            const chat = document.getElementById('chat-messages');
+            chat.innerHTML += `
+                <div class="flex justify-end mb-2">
+                    <div class="bg-blue-100 p-2 rounded-lg rounded-tr-none max-w-[80%]">
+                        <p class="text-gray-800 font-bold text-[10px]">${type.charAt(0).toUpperCase() + type.slice(1)}</p>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <div class="bg-green-100 p-2 rounded-lg rounded-tl-none">
+                        <p class="font-bold text-green-800 text-[10px]">Assistant AB 🤖</p>
+                        <p class="text-gray-700 mt-0.5 text-[10px]">${msg}</p>
+                    </div>
+                </div>
+            `;
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // NOTIFICATION TOAST
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('animate-fade-in');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('opacity-0');
+                }, 300);
+            }, 3000);
+        }
+
+        // METTRE À JOUR FRAIS DE LIVRAISON
+        function updateDeliveryCost() {
+            const citySelect = document.getElementById('cust-city');
+            const deliveryMap = {
+                'Cotonou': 1000,
+                'Calavi': 1500,
+                'Porto-Novo': 2000,
+                'Parakou': 3000,
+                'Autre': 3500
+            };
+            
+            deliveryCost = deliveryMap[citySelect.value] || 0;
+            document.getElementById('delivery-cost').innerText = deliveryCost.toLocaleString() + " CFA";
+            document.getElementById('cart-delivery').innerText = deliveryCost.toLocaleString() + " CFA";
+            
+            updateCartDisplay();
+        }
+
+        // VALIDER COMMANDE WHATSAPP
+        function validerCommande() {
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const city = document.getElementById('cust-city').value;
+            const address = document.getElementById('cust-address').value.trim();
+            const notes = document.getElementById('cust-notes').value.trim();
+            
+            // Validation
+            if (!name) {
+                showToast("Veuillez entrer votre nom complet !");
+                document.getElementById('cust-name').focus();
+                return;
+            }
+            
+            if (!phone || phone.length < 8) {
+                showToast("Veuillez entrer un numéro de téléphone valide !");
+                document.getElementById('cust-phone').focus();
+                return;
+            }
+            
+            if (!city) {
+                showToast("Veuillez sélectionner votre ville !");
+                document.getElementById('cust-city').focus();
+                return;
+            }
+            
+            if (!address) {
+                showToast("Veuillez entrer votre adresse de livraison !");
+                document.getElementById('cust-address').focus();
+                return;
+            }
+            
+            if (count === 0) {
+                showToast("Votre panier est vide !");
+                return;
+            }
+            
+            // Formater les articles
+            const itemsText = itemsList.map((item, index) => {
+                const quantity = item.quantity || 1;
+                return `${index + 1}. ${item.name} - ${(item.price * quantity).toLocaleString()} CFA${quantity > 1 ? ` (x${quantity})` : ''}`;
+            }).join('\n');
+            
+            // Préparer le message WhatsApp
+            const message = `🛒 NOUVELLE COMMANDE - ACCESSOIRES BÉNIN 🇧🇯
+
+👤 CLIENT:
+• Nom: ${name}
+• Téléphone: ${phone}
+• Ville: ${city}
+• Adresse: ${address}
+• Notes: ${notes || "Aucune"}
+
+📦 ARTICLES:
+${itemsText}
+
+💰 TOTAL:
+• Sous-total: ${total.toLocaleString()} CFA
+• Livraison: ${deliveryCost.toLocaleString()} CFA
+• TOTAL: ${(total + deliveryCost).toLocaleString()} CFA
+
+🕒 Date: ${new Date().toLocaleString()}`;
+            
+            // Encoder le message pour URL
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/2290196343935?text=${encodedMessage}`;
+            
+            // Ouvrir WhatsApp
+            window.open(whatsappUrl, '_blank');
+            
+            // Réinitialiser le panier
+            itemsList = [];
+            total = 0;
+            count = 0;
+            updateCartDisplay();
+            document.getElementById('cart-items').innerHTML = `
+                <div class="text-center py-8">
+                    <i class="fa-solid fa-cart-shopping text-3xl text-gray-300 mb-3"></i>
+                    <p class="text-gray-400 font-bold uppercase text-xs">Votre panier est vide</p>
+                    <p class="text-gray-500 text-[10px] mt-1">Ajoutez des produits pour commencer</p>
+                </div>
+            `;
+            
+            // Réinitialiser le formulaire
+            document.getElementById('cust-name').value = '';
+            document.getElementById('cust-phone').value = '';
+            document.getElementById('cust-city').value = '';
+            document.getElementById('cust-address').value = '';
+            document.getElementById('cust-notes').value = '';
+            
+            showToast("Commande envoyée sur WhatsApp !");
+        }
+    </script>
+</body>
+</html>
